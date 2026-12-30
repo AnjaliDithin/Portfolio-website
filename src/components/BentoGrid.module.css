@@ -408,6 +408,20 @@
   margin-top: 14px;
 }
 
+@media (min-width: 901px) {
+  /* Name and email share a row on wide screens */
+  .contactForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .contactForm > * {
+    grid-column: 1 / -1;
+  }
+  .contactForm > .formGroup:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
 .formGroup {
   position: relative;
   display: flex;
@@ -434,6 +448,17 @@
 .inputField:focus, .textareaField:focus {
   border-color: var(--accent-1);
   box-shadow: 0 0 10px rgba(var(--accent-rgb-1), 0.15);
+}
+
+.formError {
+  color: #fca5a5;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.formError a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 .submitButton {
@@ -549,6 +574,9 @@
 @media (max-width: 900px) {
   .col8, .col6, .col4, .col3 {
     grid-column: span 6;
+  }
+  .fullOnTablet {
+    grid-column: span 12;
   }
 }
 

@@ -13,7 +13,8 @@ const categories = [
   "E-Commerce",
   "CMS Development",
   "Landing Pages",
-  "Web Applications"
+  "Web Applications",
+  "Extensions & Plugins"
 ];
 
 const projects = [
@@ -60,11 +61,77 @@ const projects = [
     ],
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
-    liveLink: "https://anjali-frontend.acodez.pages.dev/",
+    liveLink: "https://acodez.in/",
     codeLink: ""
   },
   {
     id: 3,
+    title: "PixelSmart Image Optimizer",
+    category: "Extensions & Plugins",
+    description:
+      "A free image compressor and converter available as a web app, Chrome extension, Figma plugin, and WordPress plugin.",
+    longDescription:
+      "PixelSmart compresses and converts images to WebP, AVIF, JPEG, PNG, or SVG. The Chrome extension optimizes images on any web page and exports frames from figma.com, while the Figma plugin exports frames and layers from the Figma desktop app. The React web app adds a quality slider with side-by-side comparison, and a WordPress plugin converts images on the site's own server.",
+    challenges:
+      "Keeping images private by default by processing them in the browser, with an optional Cloud mode, while offering the same export workflow across the web, Chrome, and Figma. If a compressed file would not be smaller, the original is kept.",
+    techStack: [
+      "Chrome Extension",
+      "Figma Plugin",
+      "React",
+      "JavaScript",
+      "Figma API",
+      "WordPress Plugin"
+    ],
+    image: "/work/pixelsmart.webp",
+    liveLink: "https://pixelsmart.vercel.app/",
+    codeLink: ""
+  },
+  {
+    id: 4,
+    title: "ShopSense E-Commerce Store",
+    category: "E-Commerce",
+    description:
+      "A modern Next.js storefront with natural-language product search, a product concierge, and a store admin dashboard.",
+    longDescription:
+      "ShopSense is an e-commerce concept built with the Next.js App Router and TypeScript. Shoppers can search by need and budget, filter by category, brand, price, and rating, open quick views and product guides, and save items to a cart or wishlist. A companion admin dashboard covers products, inventory, collections, orders, customers, and page content.",
+    challenges:
+      "Turning everyday requests such as \"waterproof laptop backpack under ₹2,500\" into relevant products, while keeping a media-rich storefront clear and responsive.",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "App Router",
+      "Responsive Design"
+    ],
+    image: "/work/shopsense.webp",
+    liveLink: "https://zesty-lokum-5dd21c.netlify.app/",
+    codeLink: ""
+  },
+  {
+    id: 5,
+    title: "WiseTree WordPress Website",
+    category: "CMS Development",
+    description:
+      "A B2B brand strategy website with a custom WordPress theme, where I started WordPress backend development with AI assistance.",
+    longDescription:
+      "Designed and developed the interface structures for WiseTree using tailored WordPress components. Structured custom theme files from the ground up to ensure high lighthouse performance scores and consistent asset scaling. This is also the project where I started WordPress backend development, with the help of AI tools.",
+    challenges:
+      "Bridging interactive front-end visual states with modular, maintainable code architectures across all screen formats.",
+    techStack: [
+      "WordPress",
+      "PHP",
+      "AI-Assisted Development",
+      "SCSS",
+      "JavaScript",
+      "Responsive Layouts"
+    ],
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
+    liveLink: "https://wisetreebrands.com/",
+    codeLink: ""
+  },
+  {
+    id: 6,
     title: "Furtrieve Shopify Storefront",
     category: "E-Commerce",
     description:
@@ -87,7 +154,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 4,
+    id: 7,
     title: "Purrtrieve Shopify Storefront",
     category: "E-Commerce",
     description:
@@ -110,7 +177,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 5,
+    id: 8,
     title: "Arambliving WooCommerce Theme",
     category: "CMS Development",
     description:
@@ -134,7 +201,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 6,
+    id: 9,
     title: "Elephant Pass Landing Page",
     category: "Landing Pages",
     description:
@@ -156,7 +223,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 7,
+    id: 10,
     title: "Kings Club Landing Page",
     category: "Landing Pages",
     description:
@@ -178,7 +245,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 8,
+    id: 11,
     title: "Otava Corporate Portal",
     category: "CMS Development",
     description:
@@ -200,7 +267,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 9,
+    id: 12,
     title: "YRKInfra Web Platform",
     category: "CMS Development",
     description:
@@ -222,29 +289,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 10,
-    title: "WiseTree WordPress Website",
-    category: "CMS Development",
-    description:
-      "A polished corporate CMS solution centered on clean interface hierarchies and modern responsive grids.",
-    longDescription:
-      "Designed and developed the interface structures for WiseTree using tailored WordPress components. Structured custom theme files from the ground up to ensure high lighthouse performance scores and consistent asset scaling.",
-    challenges:
-      "Bridging interactive front-end visual states with modular, maintainable code architectures across all screen formats.",
-    techStack: [
-      "WordPress",
-      "PHP",
-      "SCSS",
-      "JavaScript",
-      "Responsive Layouts"
-    ],
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
-    liveLink: "",
-    codeLink: ""
-  },
-  {
-    id: 11,
+    id: 13,
     title: "Malabar Charitable Trust Platform",
     category: "CMS Development",
     description:
@@ -266,7 +311,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 12,
+    id: 14,
     title: "Tigma Business Solution Website",
     category: "CMS Development",
     description:
@@ -288,7 +333,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 13,
+    id: 15,
     title: "Bespoke Asia Custom Theme",
     category: "CMS Development",
     description:
@@ -310,7 +355,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 14,
+    id: 16,
     title: "Aimer Business School Platform",
     category: "CMS Development",
     description:
@@ -332,7 +377,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 15,
+    id: 17,
     title: "Alba Water Corporate Site",
     category: "CMS Development",
     description:
@@ -355,7 +400,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 16,
+    id: 18,
     title: "24KARAT Custom Application UI",
     category: "Web Applications",
     description:
@@ -378,7 +423,7 @@ const projects = [
     codeLink: ""
   },
   {
-    id: 17,
+    id: 19,
     title: "Pleasant Acrylic Website",
     category: "CMS Development",
     description:
@@ -578,15 +623,17 @@ export default function Work() {
                     Launch Live Site
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" /></svg>
                   </a>
-                  <a
-                    href={selectedProject.codeLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={styles.secondaryButton}
-                  >
-                    View Codebase
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
-                  </a>
+                  {selectedProject.codeLink && (
+                    <a
+                      href={selectedProject.codeLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.secondaryButton}
+                    >
+                      View Codebase
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -599,13 +646,13 @@ export default function Work() {
         <div className={pageStyles.footerInner}>
           <p>© {new Date().getFullYear()} Anjali. Built with React & Next.js.</p>
           <div className={pageStyles.footerLinks}>
-            <a href="mailto:anjali@example.com" className={pageStyles.footerLink}>
+            <a href="mailto:anjukp95@gmail.com" className={pageStyles.footerLink}>
               Email
             </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
+            <a href="https://github.com/AnjaliDithin" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
+            <a href="https://www.linkedin.com/in/anjalikp14/" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
               LinkedIn
             </a>
           </div>

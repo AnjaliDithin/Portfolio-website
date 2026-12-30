@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import InteractiveBackground from "@/components/InteractiveBackground";
 import styles from "@/components/BentoGrid.module.css";
@@ -10,6 +10,7 @@ const roles = [
   "Front-End Developer",
   "UI Developer",
   "Next.js Developer",
+  "AI WordPress Developer",
   "Creative Coder"
 ];
 
@@ -27,7 +28,13 @@ const skills = [
   { name: "Vercel & Netlify", level: "Advanced" },
   { name: "AWS CloudFront & CDN", level: "Intermediate" },
   { name: "Shopify Storefronts (Liquid)", level: "Advanced" },
-  { name: "WordPress Customization & Elementor", level: "Expert" }
+  { name: "WordPress Customization & Elementor", level: "Expert" },
+  { name: "Claude" },
+  { name: "Google Antigravity" },
+  { name: "GitHub Copilot" },
+  { name: "MCP Integrations" },
+  { name: "Figma to Code with AI" },
+  { name: "AI-Assisted WordPress Backend" }
 ];
 
 const experiences = [
@@ -76,11 +83,54 @@ const featuredProjects = [
       "SEO",
       "Component Architecture"
     ],
-    link: "/work",
+    link: "https://acodez.in/",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    title: "PixelSmart Image Optimizer",
+    description:
+      "A free image compressor and converter available as a web app, Chrome extension, Figma plugin, and WordPress plugin.",
+    tags: [
+      "Chrome Extension",
+      "Figma Plugin",
+      "React",
+      "JavaScript",
+      "Figma API",
+      "WordPress Plugin"
+    ],
+    link: "https://pixelsmart.vercel.app/",
+    image: "/work/pixelsmart-plugin.webp"
   }
 ];
+
+const CONTACT_EMAIL = "anjukp95@gmail.com";
+// Public form key from web3forms.com. Messages go to the email it was created with.
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+// Resolves to true only when the service confirms it accepted the message
+async function sendMessage({ name, email, message, botcheck }) {
+  try {
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Portfolio enquiry from ${name}`,
+        from_name: "Anjali Portfolio",
+        name,
+        email,
+        message,
+        botcheck
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+    const result = await response.json();
+    return response.ok && result.success === true;
+  } catch {
+    return false;
+  }
+}
 
 export default function Home() {
   // Theme selection state
@@ -101,10 +151,27 @@ export default function Home() {
   // Experience expand states
   const [expandedTimeline, setExpandedTimeline] = useState(0);
 
+  // Featured projects slider state
+  const sliderRef = useRef(null);
+  const [activeProject, setActiveProject] = useState(0);
+
+  const goToProject = (index) => {
+    const slider = sliderRef.current;
+    const target = (index + featuredProjects.length) % featuredProjects.length;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    slider.scrollTo({ left: target * slider.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const handleSliderScroll = (e) => {
+    const { scrollLeft, clientWidth } = e.currentTarget;
+    setActiveProject(Math.round(scrollLeft / clientWidth));
+  };
+
   // Contact form state
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   // Apply theme to document
   useEffect(() => {
@@ -194,16 +261,32 @@ export default function Home() {
   }, []);
 
   // Contact submission
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    if (sending) return;
+
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const message = form.message.trim();
+    // Hidden field: only bots fill it in
+    const botcheck = e.currentTarget.elements.botcheck.checked;
+
+    setSendError(false);
+    if (!name || !email || !message || !WEB3FORMS_KEY) {
+      setSendError(true);
+      return;
+    }
+
     setSending(true);
-    // Simulate API call
-    setTimeout(() => {
-      setSending(false);
+    const delivered = await sendMessage({ name, email, message, botcheck });
+    setSending(false);
+
+    if (delivered) {
       setSent(true);
       setForm({ name: "", email: "", message: "" });
-    }, 1200);
+    } else {
+      setSendError(true);
+    }
   };
 
   return (
@@ -256,7 +339,7 @@ export default function Home() {
                 </div>
 
                 <p className={styles.cardDescription} style={{ fontSize: "1.1rem" }}>
-                  I build high-performance web experiences focused on visual clarity and dependable execution. Specializing in modern ecosystems like Next.js and Astro.js, custom WordPress development, glassmorphic UI design, and pixel-perfect layouts.
+                  I build fast, pixel-perfect websites with Next.js, Astro.js, and WordPress. With AI tools like Claude, Antigravity, and Copilot, I turn Figma designs into code and take on WordPress backend development.
                 </p>
 
                 <div className={styles.heroActions}>
@@ -333,7 +416,7 @@ export default function Home() {
               <span className={styles.kicker}>Arsenal</span>
               <h2 className={styles.cardTitle}>Core Stack</h2>
               <p className={styles.cardDescription}>
-                Technologies I utilize to structure, style, and power websites.
+                Technologies and AI tools I use to structure, style, and power websites.
               </p>
             </div>
 
@@ -342,7 +425,7 @@ export default function Home() {
                 <div
                   key={skill.name}
                   className={styles.skillBadge}
-                  title={`Proficiency: ${skill.level}`}
+                  title={skill.level ? `Proficiency: ${skill.level}` : undefined}
                 >
                   {skill.name}
                 </div>
@@ -410,19 +493,43 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Bento Card 7: Featured Work Showcase (Col 6, Row Span 2) */}
-          <section className={`${styles.bentoCard} ${styles.col6} ${styles.rowSpan2}`} style={{ padding: "0" }}>
-            <div style={{ padding: "24px 24px 12px 24px" }}>
-              <span className={styles.kicker}>Creations</span>
-              <h2 className={styles.cardTitle}>Featured Projects</h2>
-              <p className={styles.cardDescription}>
-                Click on projects to review full timeline and details.
-              </p>
+          {/* Bento Card 7: Featured Work Slider (Col 8) */}
+          <section
+            className={`${styles.bentoCard} ${styles.col8} ${styles.fullOnTablet}`}
+            aria-roledescription="carousel"
+            aria-label="Featured projects"
+          >
+            <div className={pageStyles.sliderHeader}>
+              <div>
+                <span className={styles.kicker}>Creations</span>
+                <h2 className={styles.cardTitle}>Featured Projects</h2>
+              </div>
+              <div className={pageStyles.sliderControls}>
+                <button
+                  type="button"
+                  className={pageStyles.sliderArrow}
+                  onClick={() => goToProject(activeProject - 1)}
+                  aria-label="Previous project"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                </button>
+                <span className={pageStyles.sliderCount} aria-live="polite">
+                  {activeProject + 1} / {featuredProjects.length}
+                </span>
+                <button
+                  type="button"
+                  className={pageStyles.sliderArrow}
+                  onClick={() => goToProject(activeProject + 1)}
+                  aria-label="Next project"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+                </button>
+              </div>
             </div>
 
-            <div className={pageStyles.projectScroller}>
-              {featuredProjects.map((project) => (
-                <div key={project.title} className={pageStyles.projectCardInner}>
+            <div className={pageStyles.projectSlider} ref={sliderRef} onScroll={handleSliderScroll}>
+              {featuredProjects.map((project, index) => (
+                <article key={project.title} className={pageStyles.projectSlide} inert={index !== activeProject}>
                   <div className={pageStyles.projectImageWrapper}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -430,12 +537,6 @@ export default function Home() {
                       alt={project.title}
                       className={pageStyles.projectImg}
                     />
-                    <div className={pageStyles.projectOverlay}>
-                      <Link href={project.link} className={pageStyles.viewProjectBtn}>
-                        Open Showcase
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" /></svg>
-                      </Link>
-                    </div>
                   </div>
                   <div className={pageStyles.projectInfo}>
                     <h3 className={pageStyles.projectTitle}>{project.title}</h3>
@@ -447,14 +548,22 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
+                    <Link
+                      href={project.link}
+                      className={pageStyles.viewProjectBtn}
+                      {...(project.link.startsWith("http") && { target: "_blank", rel: "noreferrer" })}
+                    >
+                      Open Showcase
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" /></svg>
+                    </Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </section>
 
-          {/* Bento Card 8: Contact Form Widget (Col 6, Row Span 2) */}
-          <section className={`${styles.bentoCard} ${styles.col6} ${styles.rowSpan2}`}>
+          {/* Bento Card 8: Contact Form Widget (Full width) */}
+          <section className={`${styles.bentoCard} ${styles.col12}`}>
             <div>
               <span className={styles.kicker}>Connection</span>
               <h2 className={styles.cardTitle}>Get In Touch</h2>
@@ -468,6 +577,9 @@ export default function Home() {
                 <div className={styles.formGroup}>
                   <input
                     type="text"
+                    name="name"
+                    autoComplete="name"
+                    aria-label="Your name"
                     placeholder="Your Name"
                     className={styles.inputField}
                     value={form.name}
@@ -478,6 +590,9 @@ export default function Home() {
                 <div className={styles.formGroup}>
                   <input
                     type="email"
+                    name="email"
+                    autoComplete="email"
+                    aria-label="Your email"
                     placeholder="Your Email"
                     className={styles.inputField}
                     value={form.email}
@@ -487,6 +602,8 @@ export default function Home() {
                 </div>
                 <div className={styles.formGroup}>
                   <textarea
+                    name="message"
+                    aria-label="Your message"
                     placeholder="Your Message..."
                     className={styles.textareaField}
                     value={form.message}
@@ -494,6 +611,13 @@ export default function Home() {
                     required
                   ></textarea>
                 </div>
+                <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" style={{ display: "none" }} />
+                {sendError && (
+                  <p className={styles.formError} role="alert">
+                    Your message wasn&apos;t sent. Please check the form and try again, or email me at{" "}
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                  </p>
+                )}
                 <button
                   type="submit"
                   className={styles.submitButton}
@@ -540,13 +664,13 @@ export default function Home() {
         <div className={pageStyles.footerInner}>
           <p>© {new Date().getFullYear()} Anjali. Built with Next.js.</p>
           <div className={pageStyles.footerLinks}>
-            <a href="mailto:anjali@example.com" className={pageStyles.footerLink}>
+            <a href="mailto:anjukp95@gmail.com" className={pageStyles.footerLink}>
               Email
             </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
+            <a href="https://github.com/AnjaliDithin" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
+            <a href="https://www.linkedin.com/in/anjalikp14/" target="_blank" rel="noreferrer" className={pageStyles.footerLink}>
               LinkedIn
             </a>
           </div>

@@ -81,81 +81,96 @@
   padding-bottom: 60px;
 }
 
-/* Project Bento Styling */
-.projectScroller {
+/* Featured Projects Slider */
+.sliderHeader {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 16px;
-  padding: 0 24px 24px 24px;
-  max-height: 480px;
-  overflow-y: auto;
+  margin-bottom: 12px;
 }
 
-/* Custom Scrollbar for Project Scroller */
-.projectScroller::-webkit-scrollbar {
-  width: 4px;
-}
-.projectScroller::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 2px;
-}
-.projectScroller::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-1);
+.sliderControls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
-.projectCardInner {
-  background: rgba(255, 255, 255, 0.01);
+.sliderCount {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.sliderArrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.sliderArrow:hover {
+  border-color: var(--accent-1);
+  color: var(--accent-1);
+}
+
+.sliderArrow:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 2px;
+}
+
+.projectSlider {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   border: 1px solid var(--border-glass);
   border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
 }
 
-.projectCardInner:hover {
-  border-color: rgba(var(--accent-rgb-1), 0.2);
-  background: rgba(255, 255, 255, 0.02);
+.projectSlider::-webkit-scrollbar {
+  display: none;
+}
+
+.projectSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .projectImageWrapper {
-  width: 100%;
-  height: 160px;
+  min-height: 240px;
   position: relative;
   overflow: hidden;
 }
 
 .projectImg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.projectCardInner:hover .projectImg {
+.projectSlide:hover .projectImg {
   transform: scale(1.05);
 }
 
-.projectOverlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(3, 7, 18, 0.7);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.3s ease;
-}
-
-.projectImageWrapper:hover .projectOverlay {
-  opacity: 1;
-}
-
 .viewProjectBtn {
+  align-self: flex-start;
+  margin-top: 18px;
   background: var(--gradient-accent);
   color: #fff;
   padding: 10px 20px;
@@ -169,7 +184,10 @@
 }
 
 .projectInfo {
-  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 24px;
 }
 
 .projectTitle {
@@ -254,6 +272,16 @@
 }
 
 /* Responsive Overrides */
+@media (max-width: 600px) {
+  .projectSlide {
+    grid-template-columns: 1fr;
+    grid-template-rows: 200px 1fr;
+  }
+  .projectImageWrapper {
+    min-height: 0;
+  }
+}
+
 @media (max-width: 768px) {
   .pageWrapper {
     padding-top: 80px;

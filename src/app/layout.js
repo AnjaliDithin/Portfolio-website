@@ -24,8 +24,21 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "Anjali | Portfolio",
-  description: "Modern portfolio website with personal details, work highlights, and resume download.",
+  metadataBase: new URL("https://anjaliownvita.netlify.app"),
+  title: "Anjali K P | Front-End & AI WordPress Developer",
+  description:
+    "Front-end developer in Kerala with 4+ years of experience building fast, responsive websites in Next.js, WordPress and Shopify, with AI-assisted workflows.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Anjali K P",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   icons: {
     icon: "/favicon.svg",
   },
